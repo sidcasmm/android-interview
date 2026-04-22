@@ -4,14 +4,16 @@
 
 Android is a stack built on a Linux kernel. From bottom to top:
 
-1. **Linux Kernel** — process management, memory, drivers (Binder, low-memory killer, wake locks).
-2. **Hardware Abstraction Layer (HAL)** — standard interfaces that expose device hardware to the higher-level Java API framework.
-3. **Android Runtime (ART)** — each app runs in its own process, in its own ART instance. Executes DEX bytecode; uses AOT + JIT + Profile-guided compilation.
-4. **Native C/C++ Libraries** — OpenGL, SQLite, Skia, Bionic libc, Media framework.
+1. **Linux Kernel** — process management, memory, drivers ([Binder](glossary.md#binder), low-memory killer, [wake locks](glossary.md#wakelock)).
+2. **Hardware Abstraction Layer ([HAL](glossary.md#hal-hardware-abstraction-layer))** — standard interfaces that expose device hardware to the higher-level Java API framework.
+3. **Android Runtime ([ART](glossary.md#art))** — each app runs in its own process, in its own ART instance. Executes [DEX](glossary.md#dex) bytecode; uses [AOT](glossary.md#aot-ahead-of-time-compilation) + [JIT](glossary.md#jit-just-in-time-compilation) + [Profile-guided compilation](glossary.md#profile-guided-compilation-pgo).
+4. **Native C/C++ Libraries** — OpenGL, [SQLite](glossary.md#sqlite), Skia, Bionic libc, Media framework.
 5. **Java API Framework** — the APIs you write against: ActivityManager, PackageManager, View system, ContentResolvers, NotificationManager.
 6. **System Apps** — Phone, Contacts, Settings, etc.
 
-> Each Android app runs in a sandboxed Linux process with a unique UID. Apps only see files they own unless they use explicit IPC (Intents, ContentProviders, Services with Binder, broadcasts).
+> Each Android app runs in a sandboxed Linux process with a unique [UID](glossary.md#uid--app-sandbox). Apps only see files they own unless they use explicit IPC (Intents, ContentProviders, Services with [Binder](glossary.md#binder), broadcasts).
+
+> **New here?** Unfamiliar terms like [DEX](glossary.md#dex), [ART](glossary.md#art), [Binder](glossary.md#binder), [Zygote](glossary.md#zygote), [HAL](glossary.md#hal-hardware-abstraction-layer) each have a short plain-English entry in the [glossary](glossary.md).
 
 ## The four application components
 
@@ -34,8 +36,8 @@ The manifest is the blueprint of your app. It tells the Android system:
 - **Components** (activities, services, receivers, providers)
 - **Permissions** the app needs (`<uses-permission>`) and permissions it enforces
 - **Hardware/software features** required (`<uses-feature>`)
-- **Minimum SDK**, target SDK (via Gradle, merged into manifest)
-- **Intent filters** — which implicit intents each component handles
+- **Minimum SDK**, target SDK (via [Gradle](glossary.md#gradle), merged into manifest via [manifest merger](glossary.md#manifest-merger))
+- **[Intent filters](glossary.md#intent-filter)** — which implicit intents each component handles
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -60,7 +62,7 @@ The manifest is the blueprint of your app. It tells the Android system:
 
 ## Context — the most important abstract class in Android
 
-`Context` is an interface to global info about the app environment. It lets you:
+[`Context`](glossary.md#context) is an interface to global info about the app environment. It lets you:
 
 - Access resources (`getString`, `getDrawable`)
 - Launch activities, services, broadcasts
@@ -81,13 +83,13 @@ The manifest is the blueprint of your app. It tells the Android system:
 ## Process & threading model
 
 - One app = one process = one main ("UI") thread by default.
-- **You must never block the main thread.** It dispatches UI events, drawing, and input. Blocking > ~5s = ANR.
-- Work on background threads (`Executors`, coroutines, `WorkManager`), then hop back to main to update UI.
+- **You must never block the main thread.** It dispatches UI events, drawing, and input. Blocking > ~5s = [ANR](glossary.md#anr-application-not-responding).
+- Work on background threads (`Executors`, [coroutines](glossary.md#coroutine), `WorkManager`), then hop back to main to update UI.
 
 ## App launch sequence (simplified)
 
 1. User taps launcher icon → ActivityManagerService handles the intent.
-2. Zygote forks a new process for your app.
+2. [Zygote](glossary.md#zygote) forks a new process for your app.
 3. `Application.onCreate()` runs.
 4. Target activity's `onCreate()` → `onStart()` → `onResume()`.
 5. First frame drawn.

@@ -1,6 +1,8 @@
 # 28 — Gradle & the Build System
 
-Gradle is the build system for Android. The Android Gradle Plugin (**AGP**) plugs the Android-specific parts — variants, resource processing, R8, manifest merging — into Gradle. Interview questions cluster around build types, flavors, Kotlin DSL vs Groovy, version catalogs, and build performance.
+[Gradle](glossary.md#gradle) is the build system for Android. The Android Gradle Plugin ([AGP](glossary.md#agp-android-gradle-plugin)) plugs the Android-specific parts — variants, resource processing, [R8](glossary.md#r8), [manifest merging](glossary.md#manifest-merger) — into Gradle. Interview questions cluster around build types, flavors, Kotlin DSL vs Groovy, version catalogs, and build performance.
+
+> Terms: [Gradle](glossary.md#gradle), [AGP](glossary.md#agp-android-gradle-plugin), [R8](glossary.md#r8), [ProGuard](glossary.md#proguard), [KSP](glossary.md#ksp-kotlin-symbol-processing), [kapt](glossary.md#kapt), [BOM](glossary.md#bom-bill-of-materials), [manifest merger](glossary.md#manifest-merger), [AAB](glossary.md#aab-android-app-bundle), [APK](glossary.md#apk), [Baseline Profile](glossary.md#baseline-profile). See [glossary](glossary.md).
 
 ## Project anatomy
 

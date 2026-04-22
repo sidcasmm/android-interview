@@ -1,6 +1,8 @@
 # 07 — Jetpack Compose
 
-Jetpack Compose is Android's **modern, declarative UI toolkit**. Instead of describing a static tree of mutable `View` objects and mutating them, you write composable functions that describe UI as a function of state. When state changes, Compose re-runs only the affected functions ("recomposition").
+Jetpack Compose is Android's **modern, declarative UI toolkit**. Instead of describing a static tree of mutable `View` objects and mutating them, you write [composable](glossary.md#composable) functions that describe UI as a function of state. When state changes, Compose re-runs only the affected functions ([recomposition](glossary.md#recomposition)).
+
+> Unfamiliar terms like [composable](glossary.md#composable), [recomposition](glossary.md#recomposition), [side effect](glossary.md#side-effect-compose), [state hoisting](glossary.md#state-hoisting), and [stability](glossary.md#stability-compose) each have a short entry in the [glossary](glossary.md).
 
 ## Mental model
 

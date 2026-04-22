@@ -1,13 +1,15 @@
 # 19 — Performance
 
-Performance on Android covers three categories of user-visible pain: **startup time**, **frame rate (jank)**, and **memory / ANR / battery**. Each has its own tooling and tactics.
+Performance on Android covers three categories of user-visible pain: **startup time**, **frame rate ([jank](glossary.md#jank))**, and **memory / [ANR](glossary.md#anr-application-not-responding) / battery**. Each has its own tooling and tactics.
+
+> Terms to know: [jank](glossary.md#jank), [overdraw](glossary.md#overdraw), [frame budget](glossary.md#frame-budget), [PSS](glossary.md#pss-proportional-set-size), [GC](glossary.md#gc-garbage-collection), [OOM](glossary.md#oom-out-of-memory), [Systrace/Perfetto](glossary.md#systrace--perfetto), [Baseline Profile](glossary.md#baseline-profile), [Macrobenchmark](glossary.md#macrobenchmark), [LRU cache](glossary.md#lru-cache). See [glossary](glossary.md).
 
 ## Metrics that matter
 
 - **TTID / TTFD** — Time to Initial Display (first frame) / Time to Full Display (user can actually use the screen).
-- **Frame time** — every frame has a budget (16.6ms at 60Hz, 8.3ms at 120Hz). Missed frames = jank.
-- **Memory** — PSS, heap allocations, leaks.
-- **ANR rate** — main-thread blocks ≥ 5s; Google Play surfaces this.
+- **[Frame time](glossary.md#frame-budget)** — every frame has a budget (16.6ms at 60Hz, 8.3ms at 120Hz). Missed frames = [jank](glossary.md#jank).
+- **Memory** — [PSS](glossary.md#pss-proportional-set-size), heap allocations, leaks.
+- **[ANR](glossary.md#anr-application-not-responding) rate** — main-thread blocks ≥ 5s; Google Play surfaces this.
 - **Battery, network** — measured via Battery Historian, Network Profiler.
 
 ## Startup

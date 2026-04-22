@@ -9,6 +9,7 @@ Each topic file is self-contained: theory, code snippets, common pitfalls, typic
 1. Read top-down (Fundamentals → Architecture → Advanced) if you're starting fresh.
 2. Jump to any file if you're brushing up on a specific topic.
 3. Every file ends with a **Sources** section — follow those links for depth beyond the summary.
+4. Stuck on a term? Check the [**Glossary**](docs/glossary.md) — short plain-English definitions for ~60 pieces of Android jargon (DEX, ART, AOT, JIT, Binder, ANR, Baseline Profiles, and so on) with links to authoritative docs.
 
 ---
 
@@ -61,6 +62,9 @@ Each topic file is self-contained: theory, code snippets, common pitfalls, typic
 - [28 — Gradle & the Build System](docs/28-gradle-build.md) — Variants, flavors, version catalogs, KSP, R8, AAB
 - [29 — Animations](docs/29-animations.md) — Property animators, MotionLayout, Compose animations
 - [30 — Image Loading](docs/30-image-loading.md) — Coil, Glide, memory/disk cache, hardware bitmaps
+
+### Reference
+- [Glossary](docs/glossary.md) — ~60 pieces of Android jargon in plain English, with links to the authoritative source for each
 
 ---
 

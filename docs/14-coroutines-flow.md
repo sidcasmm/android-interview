@@ -1,13 +1,15 @@
 # 14 — Coroutines & Flow
 
-Kotlin coroutines are the standard concurrency primitive for modern Android. They let you write asynchronous code sequentially, cancel cleanly, and compose easily. `Flow` is a cold, coroutine-based reactive stream built on the same machinery.
+Kotlin [coroutines](glossary.md#coroutine) are the standard concurrency primitive for modern Android. They let you write asynchronous code sequentially, cancel cleanly, and compose easily. `Flow` is a [cold](glossary.md#cold-flow), coroutine-based reactive stream built on the same machinery.
+
+> Terms you'll see below — [coroutine](glossary.md#coroutine), [suspend](glossary.md#suspend-function), [structured concurrency](glossary.md#structured-concurrency), [dispatcher](glossary.md#dispatcher), [cold flow](glossary.md#cold-flow), [hot flow](glossary.md#hot-flow), [backpressure](glossary.md#backpressure), [CAS](glossary.md#cas-compare-and-swap) — each has a short entry in the [glossary](glossary.md).
 
 ## Why coroutines?
 
 - **Lightweight**: a coroutine is a suspendable computation, not an OS thread. A single thread can host thousands.
-- **Structured concurrency**: child coroutines are tied to a parent scope; cancelling the parent cancels children automatically. No leaked work.
+- **[Structured concurrency](glossary.md#structured-concurrency)**: child coroutines are tied to a parent scope; cancelling the parent cancels children automatically. No leaked work.
 - **Cancellation by design**: `suspend` points are cancellation-check points.
-- **Main-safe by convention**: switch dispatchers with `withContext(Dispatchers.IO)` and go back to main automatically.
+- **Main-safe by convention**: switch [dispatchers](glossary.md#dispatcher) with `withContext(Dispatchers.IO)` and go back to main automatically.
 
 ## Suspend functions
 
